@@ -12,6 +12,8 @@ Stay excited, have fun!
 
 ## Add a NgRx Feature
 
+## Model State for Tasks
+
 ## Create a Task
 
 ### Create an Action 
@@ -28,8 +30,9 @@ Stay excited, have fun!
 
 ## `*` Allow Task to be in progress or to be done
 
-## Call an HTTP-API
+## Save Task in Database
 
-### Save Task in Database
+## Test what you have done
 
-### Test what you have done
+## `*` Favor & Unfavor a Task
+
