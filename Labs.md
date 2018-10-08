@@ -55,7 +55,7 @@ export interface TasksSlice {
 
 You can introduce the following type for a _Task_.
 
-```
+```ts
 export interface Task {
   guid:	string;
   title: string;
