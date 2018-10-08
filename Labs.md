@@ -39,6 +39,8 @@ const guid = newGuid();
 
 ## Save Task in Database
 
+## Load Task in Database
+
 ## Test what you have done
 
 ## `*` Favor & Unfavor a Task
