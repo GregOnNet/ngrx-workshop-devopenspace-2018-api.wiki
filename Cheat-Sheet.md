@@ -1,4 +1,4 @@
-# Cheatsheet
+# Cheat Sheet
 
 Some commands of the CLI are hard to remember.
 Please find the table below.
