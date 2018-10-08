@@ -36,3 +36,6 @@ Stay excited, have fun!
 
 ## `*` Favor & Unfavor a Task
 
+## Edit a Task
+
+## Refactor your Reducer
