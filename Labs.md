@@ -2,3 +2,34 @@
 
 At this page you find all task descriptions for the workshop.
 Stay excited, have fun!
+
+> **Please note** Tasks narked with `*` are bonus tasks.
+> Feel free to solve them if you find some time.
+
+## Introduce NgRx
+
+### Instrument @ngrx/schematics
+
+## Add a NgRx Feature
+
+## Create a Task
+
+### Create an Action 
+
+`[Tasks] Add new Task`
+
+### Dispatch the Action
+
+### Handle Action
+
+### Test what you have done
+
+## Display created Tasks
+
+## `*` Allow Task to be in progress or to be done
+
+## Call an HTTP-API
+
+### Save Task in Database
+
+### Test what you have done
