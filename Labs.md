@@ -3,7 +3,7 @@
 At this page you find all task descriptions for the workshop.
 Stay excited, have fun!
 
-> **Please note** Tasks narked with `*` are bonus tasks.
+> **Please note** Tasks marked with `*` are bonus tasks.
 > Feel free to solve them if you find some time.
 
 ## Introduce NgRx
@@ -17,6 +17,13 @@ Stay excited, have fun!
 ## Create a Task
 
 ### Create an Action 
+
+- [ts-guid](https://www.npmjs.com/package/ts-guid)
+
+```ts
+import { newGuid } from 'ts-guid';
+const guid = newGuid();
+```
 
 `[Tasks] Add new Task`
 
