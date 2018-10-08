@@ -41,13 +41,21 @@ ng generate feature ... -m ./tasks/tasks.module
 ## Model State for Tasks
 
 The Store is the place where we need to manage our tasks.
-We need to specify these
+We need to specify this part of the store using an _Interface_.
+
+We call it `TasksSlice` because this is just a part of the whole store.
+You will see that we will deal with a lot of _*State_ interfaces.
+It is cool to have an own suffix for the concrete state of tasks 😉.
 
 ```ts
 export interface TasksSlice {
   [guid: string]: Task
 }
+```
 
+You can introduce the following type for a _Task_.
+
+```
 export interface Task {
   guid:	string;
   title: string;
@@ -58,11 +66,28 @@ export interface Task {
 }
 ```
 
+Now you need to link your slice to the App state.
+Refer to `/tasks/reducers/index.ts` and add the `TasksSLice` to the State interface.
+Afterwards, add the reducer function to the `ActionsReducerMap<State>`
+
+```
+// index.ts
+```
+
 > **Think!** Why we introduced a dictionary for tasks by specifying `[guid: string]: Task`?
 
 ## Create a Task
 
-### Create an Action 
+The good news is that the hardest part is done!
+Yes, I mean it.
+Setting up the NgRx store can be a bit annoying.
+You have to deal with a lot of files.
+But trust me.
+You will get used to it.
+It is like training.
+If you practies NgRx you will get quicker and quicker.
+
+### Create the Action 
 
 - [ts-guid](https://www.npmjs.com/package/ts-guid)
 
