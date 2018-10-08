@@ -94,6 +94,8 @@ To store a task inside the store we need to dispatch an action transporting the 
 - Create a Dumb Component (e.g. `tasks/quick-add`)that provides a new Task instance.
 - Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Add new Task`
 
+![Smart & Dumb Component Relation](./assets/smart-dumb-component-relation.png)
+
 ### Hint
 
 The package [ts-guid](https://www.npmjs.com/package/ts-guid) helps you to generate a guid to make your task unique.
