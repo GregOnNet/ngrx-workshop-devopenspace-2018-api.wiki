@@ -1,4 +1,4 @@
-# Labs
+# Introduction
 
 At this page, you find all task descriptions for the workshop.
 Stay excited, have fun!
@@ -6,12 +6,12 @@ Stay excited, have fun!
 > **Please note** Tasks marked with `*` are bonus tasks.
 > Feel free to solve them if you find some time.
 
-## Introduce NgRx
+# Introduce NgRx
 
 You should have an understanding of Redux now.
 It is time to plug it into our Angular application.
 
-### Instrument @ngrx/schematics
+## Instrument @ngrx/schematics
 
 The team of _ngrx/platform_ did a great job providing some tooling that scaffolds the needed files for us.
 Please run the following command to add the Store to your project.
@@ -23,7 +23,7 @@ ng g store ...
 Have a look at the files that are created for you.
 Your instructor will tell you which meaning each file has.
 
-## Add a NgRx Feature
+# Add a NgRx Feature
 
 NgRx can have a decentralized setup.
 You can set up a `Feature` for each `@NgModule`.
@@ -38,7 +38,7 @@ ng generate feature ... -m ./tasks/tasks.module
 
 **🎉Congratulations** you are all set to start with the real implementation of your taskboard.
 
-## Model State for Tasks
+# Model State for Tasks
 
 The Store is the place where we need to manage our tasks.
 We need to specify this part of the store using an _Interface_.
@@ -76,7 +76,7 @@ Afterwards, add the reducer function to the `ActionsReducerMap<State>`
 
 > **Think!** Why we introduced a dictionary for tasks by specifying `[guid: string]: Task`?
 
-## Create a Task
+# Create a Task
 
 The good news is that the hardest part is done!
 Yes, I mean it.
@@ -87,7 +87,7 @@ You will get used to it.
 It is like training.
 If you practies NgRx you will get quicker and quicker.
 
-### Create the Action 
+## Create the Action 
 
 - [ts-guid](https://www.npmjs.com/package/ts-guid)
 
@@ -98,24 +98,24 @@ const guid = newGuid();
 
 `[Tasks] Add new Task`
 
-### Dispatch the Action
+## Dispatch the Action
 
-### Handle Action
-
-### Test what you have done
-
-## Display created Tasks
-
-## `*` Allow Task to be in progress or to be done
-
-## Save Task in Database
-
-## Load Task in Database
+## Handle Action
 
 ## Test what you have done
 
-## `*` Favor & Unfavor a Task
+# Display created Tasks
 
-## Edit a Task
+# `*` Allow Task to be in progress or to be done
 
-## Refactor your Reducer
+# Save Task in Database
+
+# Load Task in Database
+
+# Test what you have done
+
+# `*` Favor & Unfavor a Task
+
+# Edit a Task
+
+# Refactor your Reducer
