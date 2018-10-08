@@ -85,11 +85,18 @@ You have to deal with a lot of files.
 But trust me.
 You will get used to it.
 It is like training.
-If you practies NgRx you will get quicker and quicker.
+If you practise NgRx you will get quicker and quicker.
 
-## Create the Action 
+## Dispatch the Action
 
-- [ts-guid](https://www.npmjs.com/package/ts-guid)
+To store a task inside the store we need to dispatch an action transporting the needed information and the semantics that we wish to create a new task.
+
+- Create a Dumb Component (e.g. `tasks/quick-add`)that provides a new Task instance.
+- Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Add new Task`
+
+### Hint
+
+The package [ts-guid](https://www.npmjs.com/package/ts-guid) helps you to generate a guid to make your task unique.
 
 ```ts
 import { newGuid } from 'ts-guid';
@@ -98,7 +105,7 @@ const guid = newGuid();
 
 `[Tasks] Add new Task`
 
-## Dispatch the Action
+## Use an Action Creator
 
 ## Handle Action
 
