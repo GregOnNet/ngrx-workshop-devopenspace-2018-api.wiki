@@ -2,7 +2,6 @@
  <img width="500" src="./assets/taskboard.png">
 </p>
 
-
 # Introductions
 
 At this page, you find all task descriptions for the workshop.
@@ -43,7 +42,7 @@ ng generate module tasks
 ng generate feature ... -m ./tasks/tasks.module
 ```
 
-**🎉Congratulations** you are all set to start with the real implementation of your taskboard.
+**🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
 
 # Model State for Tasks
 
@@ -86,7 +85,7 @@ Afterwards, add the reducer function to the `ActionsReducerMap<State>`
 // index.ts
 ```
 
-> **Think!** Why we introduced a dictionary for tasks by specifying `[guid: string]: Task`?
+> **Think!** Why did we introduce a dictionary for tasks by specifying `[guid: string]: Task`?
 
 # Create a Task
 
@@ -103,8 +102,8 @@ If you practice NgRx you will get quicker and quicker.
 
 To store a task inside the store we need to dispatch an action transporting the needed information and the semantics that we wish to create a new task.
 
-- [] Create a Dumb Component (e.g. `tasks/quick-add`)that provides a new Task instance.
-- [] Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Create new Task`
+- Create a Dumb Component (e.g. `tasks/quick-add`)that provides a new Task instance.
+- Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Create new Task`
 
 ![Smart & Dumb Component Relation](./assets/smart-dumb-component-relation.png)
 
@@ -142,7 +141,7 @@ We can do a little bit better at this point.
 Dispatching an action inline is not reusable.
 That's why we introduce an _Action Creator_.
 
-- [] Add the Action CreateTask having a type and a payload of type _Task_.
+- Add the Action CreateTask having a type and a payload of type _Task_.
 
 ```ts
 /* tasks.actions.ts */
@@ -163,7 +162,7 @@ export type TasksActionUnion = CreateTask;
 
 There is one final step to make a real change to your state.
 
-- [] Implement the reducer function and add the dispatched task to the state.
+- Implement the reducer function and add the dispatched task to the state.
 
 ```ts
 /* tasks.reducer.ts */
@@ -186,7 +185,7 @@ export function reducer(slice = initialValue, action: TasksActionUnion) {
 Sick of starring at the Redux Developer Tools?
 Than let's bind our entities to the view!
 
-- [] Use the `Store` to select all created Tasks
+- Use the `Store` to select all created Tasks
 
 ```ts
 import { Store, select } from '@ngrx/store';
@@ -217,17 +216,37 @@ describe(`${TasksActionTypes.Create}`, () => {
 # Save Task in Database
 
 It is time to connect our App with the Backend.
-Therefore we introduce Effects handling asynchronous operations.
+Therefore we introduce _Effects_ handling asynchronous operations.
 
 ![Redux Effect Flow](./assets/redux-effect-flow.png)
 
-# Select tasks more efficiently
+- Add a new Effect creating a Task
+- Add _EffectsModule_ to your Module
+- Reference the the Effect-Class using `EffectsModule.foreFeature()`
+
+```ts
+// tasks.effects.ts
+
+/* ... */
+@Effect loadAll = this.actions$.pipe(
+  ofType(EffectsActionTypes.Create),
+  switchMap(action => this._yourTasksService.loadAll()),
+  map(tasks => new CreateSuccess(tasks))
+)
+```
+
+## Hint
+
+- The Action `[Tasks] Create new Task` is now handled by the _Effect_
+- You may want to rename this Action to _[Tasks/**API**] Create new Task_ to indicate that this action triggers an asynchronous operation.
+- Introduce a new Action `[Tasks] Create new Task succeeded` that is handled by the reducer.
+- In this sample we want to add a Task to the Store when the backend call succeeded.
 
 # Load Task from Database
 
-- [] Add an Effect that is triggered when the Taskboard is displayed
-- [] Load the Tasks from the Database using a Service
-- [] Write the loaded Tasks to the Store
+- Add an Effect that is triggered when the Taskboard is displayed
+- Load the Tasks from the Database using a Service
+- Write the loaded Tasks to the Store
 
 ## Hint
 
@@ -235,23 +254,51 @@ Therefore we introduce Effects handling asynchronous operations.
   - `[Tasks/API] Load all Tasks`
   - `[Tasks/API] Load all Tasks succeeded`
 
+# Select tasks more efficiently
+
+- Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
+- Create a selector providing an Array of Tasks.
+- Use the selector inside your component
+
+```ts
+// tasks/reducers/index.ts
+import { createFeatureSelector, createSelector } from '@ngrx/store'; 
+
+
+// ...
+
+const visitTaskBoard: State<> = createFeatureSelector('taskboard');
+const all = createSelector(visitTaskboard, slice =>
+  Object.values(slice.entities)
+);
+```
+
+```ts
+// In you component
+
+// Before
+this._store.pipe(select(state => state.tasks.entities))
+
+// After
+import { all } from './reducers/tasks.reducer';
+this._store.pipe(select(all))
+```
+
 # `*` Error Handling
 
 Network requests can fail.
 We need to inform the user that something unexpected
 happened.
 
-- [] Trigger an action if the the tasks could not be loaded successfully
-- [] Store the error in the Store and show the error to the user.
+- Trigger an action if the the tasks could not be loaded successfully
+- Store the error in the Store and show the error to the user.
 
 ## Hint
 
 - The action could be named
-  - `[Tasks/API] Error while loading all Tasks` 
+  - `[Tasks/API] Error while loading all Tasks`
 
 # Test what you have done
-
-
 
 # `*` Favor & Disfavor a Task
 
@@ -267,7 +314,7 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
 
 # Edit a Task
 
-- [] Add a page that allows to edit one task
+- Add a page that allows to edit one task
   - Use the `RouterStoreModule` instead of `Activated route`
 
 ## Hint
@@ -276,11 +323,13 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
 
 # Refactor your Reducer
 
+
+
 # Credits
 
 I want to thank my employer [co-IT.eu](https://co-IT.eu) allowing me
-to build courses like this one. ♥️
-It is a pleaser to empower Front-End Developers.
+to build courses like this one. ❤️
+It is a pleasure to empower Front-End Developers.
 
 If you read this and if you can spend a minute of you time I am glad to receive any feedback or proposals from you to improve this course.
 
