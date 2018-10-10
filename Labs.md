@@ -12,42 +12,42 @@ Stay excited, have fun!
 **Please note** Tasks marked with 🌟 are bonus tasks.
 Feel free to solve them if you find some time.
 
-# Contents
-
-- [Introduce NgRx](#introduce-ngrx)
+- [Introductions](#introductions)
+  * [Optional Tasks](#optional-tasks)
+- [1. Introduce NgRx](#1-introduce-ngrx)
   * [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
-- [Add a NgRx Feature](#add-a-ngrx-feature)
-- [Model State for Tasks](#model-state-for-tasks)
-- [Create a Task](#create-a-task)
+- [2. Add a NgRx Feature](#2-add-a-ngrx-feature)
+- [3. Model State for Tasks](#3-model-state-for-tasks)
+- [4. Create a Task](#4-create-a-task)
   * [Dispatch the Action](#dispatch-the-action)
     + [Hint](#hint)
   * [Use an Action Creator](#use-an-action-creator)
   * [Handle Action](#handle-action)
   * [Connect Reducer with the Store](#connect-reducer-with-the-store)
-- [Display created Tasks](#display-created-tasks)
-  * [Reducer - 🔬 Test what you have done](#reducer------test-what-you-have-done)
+- [6. Display created Tasks](#6-display-created-tasks)
+  * [Reducer - 🔬 Test what you have done](#reducer-test-what-you-have-done)
 - [🌟 Allow Task to be in progress or to be done](#---allow-task-to-be-in-progress-or-to-be-done)
-- [Save Task in Database](#save-task-in-database)
+- [7. Save Task in Database](#7-save-task-in-database)
   * [Hint](#hint-1)
-- [Load Task from Database](#load-task-from-database)
+- [8. Load Task from Database](#8-load-task-from-database)
   * [Hint](#hint-2)
-- [Effects - 🔬 Test what you have done](#effects------test-what-you-have-done)
+- [9. Effects - 🔬 Test what you have done](#9-effects-test-what-you-have-done)
 - [🌟 Error Handling](#---error-handling)
   * [Hint](#hint-3)
 - [🌟 Favor & Disfavor a Task](#---favor---disfavor-a-task)
   * [Hint](#hint-4)
-- [Select tasks more efficiently](#select-tasks-more-efficiently)
-- [Secure your store](#secure-your-store)
-- [Display Task Details](#display-task-details)
+- [10. Select tasks more efficiently](#10-select-tasks-more-efficiently)
+- [11. Secure your store](#11-secure-your-store)
+- [12. Display Task Details](#12-display-task-details)
   * [1st](#1st)
   * [2nd](#2nd)
   * [3rd](#3rd)
   * [4th](#4th)
   * [5th](#5th)
-- [Refactor your Reducer](#refactor-your-reducer)
+- [13. Refactor your Reducer](#13-refactor-your-reducer)
 - [Credits](#credits)
 
-# Introduce NgRx
+# 1. Introduce NgRx
 
 You should have an understanding of Redux now.
 It is time to plug it into our Angular application.
@@ -64,7 +64,7 @@ ng g store State --root --module ./app.module --spec false
 Have a look at the files that are created for you.
 Your instructor will tell you which meaning each file has.
 
-# Add a NgRx Feature
+# 2. Add a NgRx Feature
 
 NgRx can have a decentralized setup.
 You can set up a `Feature` for each `@NgModule`.
@@ -79,7 +79,7 @@ ng g feature taskboard/taskboard --module taskboard/taskboard.module --group --s
 
 **🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
 
-# Model State for Tasks
+# 3. Model State for Tasks
 
 The Store is the place where we need to manage our tasks.
 We need to specify this part of the store using an _Interface_.
@@ -122,7 +122,7 @@ Afterwards, add the reducer function to the `ActionsReducerMap<State>`
 
 > **Think!** Why did we introduce a dictionary for tasks by specifying `[guid: string]: Task`?
 
-# Create a Task
+# 4. Create a Task
 
 The good news is that the hardest part is done!
 Yes, I mean it.
@@ -267,7 +267,7 @@ export class TaskboardModule {}
 > At the beginning it is hard but we get type safety in return minimizing runtime errors.
 > An this is what makes our customers happy. 👍
 
-# Display created Tasks
+# 6. Display created Tasks
 
 Sick of starring at the Redux Developer Tools?
 Than let's bind our entities to the view!
@@ -301,7 +301,7 @@ describe(`${TasksActionTypes.Create}`, () => {
 
 # 🌟 Allow Task to be in progress or to be done
 
-# Save Task in Database
+# 7. Save Task in Database
 
 It is time to connect our App with the Backend.
 Therefore we introduce _Effects_ handling asynchronous operations.
@@ -345,7 +345,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 - Introduce a new Action `[Tasks] Create new Task succeeded` that is handled by the reducer.
 - In this sample we want to add a Task to the Store when the backend call succeeded.
 
-# Load Task from Database
+# 8. Load Task from Database
 
 - Add an Effect that is triggered when the Taskboard is displayed
 - Load the Tasks from the Database using the Service `ApiTasksService`
@@ -358,7 +358,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
   - `[Tasks/API] Load all Tasks succeeded`
 - Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Tasks/API] Load all Tasks`
 
-# Effects - 🔬 Test what you have done
+# 9. Effects - 🔬 Test what you have done
 
 You can never know if an asynchronous operation succeeds or fails.
 That's why it is important that you prepare your app for both scenarios.
@@ -465,7 +465,7 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
   - `[Tasks/API] Disfavor single Task`
   - `[Tasks/API] Disfavor single Task succeeded`
 
-# Select tasks more efficiently
+# 10. Select tasks more efficiently
 
 - Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
 - Create a selector providing an Array of Tasks.
@@ -494,7 +494,7 @@ import { all } from './reducers/tasks.reducer';
 this._store.pipe(select(all));
 ```
 
-# Secure your store
+# 11. Secure your store
 
 It is important that your Store is readonly.
 Until now there is no guard that informs us if we accidentally mutate the state
@@ -525,7 +525,7 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 > If somehow the state gets mutated an error will be thrown in the
 > `console`.
 
-# Display Task Details
+# 12. Display Task Details
 
 - Add a page that allows to edit one task
 - Add the `RouterState` to your Store
@@ -646,7 +646,7 @@ export class TaskDetailsComponent {
 > Now you have access to the route state information
 > whenever and wherever you need them.
 
-# Refactor your Reducer
+# 13. Refactor your Reducer
 
 Honestly, we do not deal with many actions.
 Nevertheless, the reducer function in `taskboard.reducer.ts` has a high complexity.
@@ -699,3 +699,5 @@ If you read this and if you can spend a minute of you time I am glad to receive 
 
 Rock On & Code
 Gregor
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
