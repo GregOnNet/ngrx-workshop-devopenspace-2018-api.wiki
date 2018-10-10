@@ -318,7 +318,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 # Load Task from Database
 
 - Add an Effect that is triggered when the Taskboard is displayed
-- Load the Tasks from the Database using a Service
+- Load the Tasks from the Database using the Service `ApiTasksService`
 - Write the loaded Tasks to the Store
 
 ## Hint
@@ -326,6 +326,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 - Two Actions are needed to achieve this goal
   - `[Tasks/API] Load all Tasks`
   - `[Tasks/API] Load all Tasks succeeded`
+- Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Tasks/API] Load all Tasks`
 
 # Effects - 🔬 Test what you have done
 
@@ -342,7 +343,7 @@ It provides helpers to create streams based on a DSL (see [Documentation][rxjs-m
 This API is a bit complex.
 The following example will demonstrate you how everything works.
 
-[rxjs-marble-testing]:https://github.com/ReactiveX/rxjs/blob/master/doc/marble-testing.md
+[rxjs-marble-testing]: https://github.com/ReactiveX/rxjs/blob/master/doc/marble-testing.md
 
 - Add the following test creating a new task
 - Study the code and clarify any questions
@@ -494,14 +495,126 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 > If somehow the state gets mutated an error will be thrown in the
 > `console`.
 
-# Edit a Task
+# Display Task Details
 
 - Add a page that allows to edit one task
-  - Use the `RouterStoreModule` instead of `Activated route`
+- Add the `RouterState` to your Store
+- **1st** Enhance the State definition
+- **2nd** Create a selector providing route data (This replaces `Activated Route`)
+- **3rd** Add the `StoreRouterConnectingModule` to your `AppModule`
+- **4th** Create a selector to get the task by the current route parameter
+- **5th** Use the created selector in `TaskDetailComponent`
 
-## Hint
+> ℹ️ You will find the needed **RouteStateSerializer** here: [API-Docs][custom-router-state-serializer].
 
-- You find the RouteStateSerializer here: []()
+[custom-router-state-serializer]: https://github.com/ngrx/platform/blob/master/docs/router-store/api.md#custom-router-state-serializer
+
+## 1st
+
+```ts
+// app/reducers/index.ts
+
+import { ActionReducerMap, createFeatureSelector, createSelector
+} from '@ngrx/store';
+import { RouterStateUrl } from './router-state-url';
+
+export interface State {
+  router: fromRouter.RouterReducerState<RouterStateUrl>;
+}
+
+export const reducers: ActionReducerMap<State> = {
+  router: fromRouter.routerReducer
+};
+```
+
+## 2nd
+
+```ts
+// reducers/index.ts
+const visitRouter = createFeatureSelector<
+  fromRouter.RouterReducerState<RouterStateUrl>
+>('router');
+
+export const activatedRoute = createSelector(
+  visitRouter,
+  router => router.state
+);
+```
+## 3rd
+
+```ts
+// app.module.ts
+
+import {
+  RouterStateSerializer,
+  StoreRouterConnectingModule
+} from '@ngrx/router-store';
+import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+
+import { CustomSerializer } from './reducers/custom-serializer';
+/* ... */
+
+@NgModule({
+  declarations: [AppComponent],
+  imports: [
+    /* ... */
+    StoreModule.forRoot(reducers, { metaReducers }),
+    StoreRouterConnectingModule
+    /* ... */
+  ],
+  providers: [
+    {
+      provide: RouterStateSerializer,
+      useClass: CustomSerializer
+    }
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+```
+
+## 4th
+
+
+```ts
+// taskboard/reducers/index.ts
+import * as fromRoot from '../../reducers';
+
+/* ... */
+
+export const entities = createSelector(visitTaskboard, t => t.tasks.entities);
+
+export const currentTask = createSelector(
+  fromRoot.activatedRoute,
+  entities,
+  (route, tasks) => tasks[route.params.guid]
+);
+```
+
+## 5th
+
+```ts
+// taskboard/containers/taskobard-details=taskboard-details.component.ts
+
+/* ... */
+
+@Component({ /* ... */ })
+export class TaskDetailsComponent {
+  task$: Observable<Task>;
+
+  constructor(private _store: Store<fromTaskboard.State>) {
+    this.task$ = this._store.pipe(select(fromTaskboard.currentTask));
+  }
+  /* ... */
+}
+```
+
+> **Very well done. 👏👏**
+>
+> Once again, this was a tough task.
+> Please keep in mind that this was a one time setup.
+> Now you have access to the route state information
+> whenever and wherever you need them.
 
 # Refactor your Reducer
 
@@ -556,7 +669,3 @@ If you read this and if you can spend a minute of you time I am glad to receive 
 
 Rock On & Code
 Gregor
-
-## Icons
-
-- <div>Icons made by <a href="https://www.flaticon.com/authors/popcorns-arts" title="Icon Pond">Icon Pond</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
