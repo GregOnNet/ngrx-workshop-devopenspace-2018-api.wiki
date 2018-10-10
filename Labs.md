@@ -1,8 +1,3 @@
-# ToDo
-
-- Router formulieren
-- Slides mit Übungen abstimmen
-
 <p align="center">
  <img width="500" src="./assets/taskboard.png">
 </p>
