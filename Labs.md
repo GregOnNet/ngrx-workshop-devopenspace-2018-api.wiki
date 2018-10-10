@@ -9,8 +9,43 @@ Stay excited, have fun!
 
 ## Optional Tasks
 
-**Please note** Tasks marked with `*` are bonus tasks.
+**Please note** Tasks marked with 🌟 are bonus tasks.
 Feel free to solve them if you find some time.
+
+# Contents
+
+- [Introduce NgRx](#introduce-ngrx)
+  * [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
+- [Add a NgRx Feature](#add-a-ngrx-feature)
+- [Model State for Tasks](#model-state-for-tasks)
+- [Create a Task](#create-a-task)
+  * [Dispatch the Action](#dispatch-the-action)
+    + [Hint](#hint)
+  * [Use an Action Creator](#use-an-action-creator)
+  * [Handle Action](#handle-action)
+  * [Connect Reducer with the Store](#connect-reducer-with-the-store)
+- [Display created Tasks](#display-created-tasks)
+  * [Reducer - 🔬 Test what you have done](#reducer------test-what-you-have-done)
+- [🌟 Allow Task to be in progress or to be done](#---allow-task-to-be-in-progress-or-to-be-done)
+- [Save Task in Database](#save-task-in-database)
+  * [Hint](#hint-1)
+- [Load Task from Database](#load-task-from-database)
+  * [Hint](#hint-2)
+- [Effects - 🔬 Test what you have done](#effects------test-what-you-have-done)
+- [🌟 Error Handling](#---error-handling)
+  * [Hint](#hint-3)
+- [🌟 Favor & Disfavor a Task](#---favor---disfavor-a-task)
+  * [Hint](#hint-4)
+- [Select tasks more efficiently](#select-tasks-more-efficiently)
+- [Secure your store](#secure-your-store)
+- [Display Task Details](#display-task-details)
+  * [1st](#1st)
+  * [2nd](#2nd)
+  * [3rd](#3rd)
+  * [4th](#4th)
+  * [5th](#5th)
+- [Refactor your Reducer](#refactor-your-reducer)
+- [Credits](#credits)
 
 # Introduce NgRx
 
@@ -264,7 +299,7 @@ describe(`${TasksActionTypes.Create}`, () => {
 });
 ```
 
-# `*` Allow Task to be in progress or to be done
+# 🌟 Allow Task to be in progress or to be done
 
 # Save Task in Database
 
@@ -404,7 +439,7 @@ describe('Taskboard Effects', () => {
 });
 ```
 
-# `*` Error Handling
+# 🌟 Error Handling
 
 Network requests can fail.
 We need to inform the user that something unexpected
@@ -418,7 +453,7 @@ happened.
 - The action could be named
   - `[Tasks/API] Error while loading all Tasks`
 
-# `*` Favor & Disfavor a Task
+# 🌟 Favor & Disfavor a Task
 
 Add further Effects that allow the user to favor or disfavor certain tasks.
 
