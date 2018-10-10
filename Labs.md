@@ -1,3 +1,8 @@
+# ToDo
+
+- Router formulieren
+- Slides mit Übungen abstimmen
+
 <p align="center">
  <img width="500" src="./assets/taskboard.png">
 </p>
@@ -23,7 +28,7 @@ The team of _ngrx/platform_ did a great job providing some tooling that scaffold
 Please run the following command to add the Store to your project.
 
 ```bash
-ng g store ...
+ng g store State --root --module ./app.module --spec false
 ```
 
 Have a look at the files that are created for you.
@@ -35,11 +40,11 @@ NgRx can have a decentralized setup.
 You can set up a `Feature` for each `@NgModule`.
 
 Since we deal with tasks in this project we need to add an own module.
-Create a _NgModule_ named **TasksModule** and add a feature to it.
+Create a _NgModule_ named **TaskBoardModule** and add a feature to it.
 
 ```bash
-ng generate module tasks
-ng generate feature ... -m ./tasks/tasks.module
+ng generate module taskboard
+ng g feature taskboard/taskboard --module taskboard/taskboard.module --group --spec false
 ```
 
 **🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
@@ -54,8 +59,8 @@ You will see that we will deal with a lot of _\*State_ interfaces.
 It is cool to have an own suffix for the concrete state of tasks 😉.
 
 ```ts
-/* tasks.reducer.ts */
-export interface TasksSlice {
+/* taskboard.reducer.ts */
+export interface State {
   entities: { [guid: string]: Task };
 }
 
@@ -165,7 +170,7 @@ There is one final step to make a real change to your state.
 - Implement the reducer function and add the dispatched task to the state.
 
 ```ts
-/* tasks.reducer.ts */
+/* taskboard.reducer.ts */
 export function reducer(slice = initialValue, action: TasksActionUnion) {
   switch (action.type) {
     case TasksActionTypes.Create:
@@ -180,12 +185,65 @@ export function reducer(slice = initialValue, action: TasksActionUnion) {
 }
 ```
 
+## Connect Reducer with the Store
+
+This is the last step to wire everything up.
+Your store need to know about your new reducer.
+Therefore you have to register the reducer function and
+the state slice you have defined.
+
+- Place an `index.ts` next to the `taskboard.reducer.ts`
+- Add the interfaces and configure the `ActionReducerMap`
+- Export the `reducers` object and pass it to the ngrx feature being configured in `taskboard.module.ts`
+
+```ts
+// taskboard/reducers/index.ts
+
+import { ActionReducerMap } from '@ngrx/store';
+import * as fromRoot from '../../../reducers';
+import * as fromTasks from './taskboard.reducer';
+
+/* You will consolidate all future state slices in this interface */
+export interface TaskboardState {
+  tasks: fromTasks.Slice;
+}
+
+/* This interface is needed since "taskboard" is the name of the feature we have generated before */
+export interface State extends fromRoot.State {
+  taskboard: TaskboardState;
+}
+
+export const reducers: ActionReducerMap<TaskboardState> = {
+  tasks: fromTasks.reducer
+};
+```
+
+```ts
+// taskboard/taskboard.module.ts
+import * as fromTaskboard from './reducers';
+/* ... */
+
+@NgModule({
+  imports: [
+    StoreModule.forFeature('taskboard', fromTaskboard.reducers)
+    /* ... */
+  ]
+  /* ... */
+})
+export class TaskboardModule {}
+```
+
+> If you think _"Wow that was a tough task to do. 🤷‍"_ you are totally right.
+> At the beginning it is hard but we get type safety in return minimizing runtime errors.
+> An this is what makes our customers happy. 👍
+
 # Display created Tasks
 
 Sick of starring at the Redux Developer Tools?
 Than let's bind our entities to the view!
 
-- Use the `Store` to select all created Tasks
+- Use the `Store` to select all created tasks.
+- Generate a Component representing a single task.
 
 ```ts
 import { Store, select } from '@ngrx/store';
@@ -193,7 +251,7 @@ import { Store, select } from '@ngrx/store';
 this.tasks$ = this._store.pipe(select(state => /* select tasks *//));
 ```
 
-## Test what you have done
+## Reducer - 🔬 Test what you have done
 
 Time to take a deep breath and to relax while writing a test. 🏝
 
@@ -220,6 +278,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 
 ![Redux Effect Flow](./assets/redux-effect-flow.png)
 
+- Generate a service that executes a POST-Request
 - Add a new Effect creating a Task
 - Add _EffectsModule_ to your Module
 - Reference the the Effect-Class using `EffectsModule.foreFeature()`
@@ -236,6 +295,20 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 ```
 
 ## Hint
+
+- The Angular Service can be added like so
+
+  - `ng g service taskboard/lib/api-tasks`
+
+  ```ts
+  // api-tasks.service.ts
+
+  /* ... */
+
+  create(task: Task): Observable<Task> {
+    return this._http.post('http://localhos:3000/tasks')
+  }
+  ```
 
 - The Action `[Tasks] Create new Task` is now handled by the _Effect_
 - You may want to rename this Action to _[Tasks/**API**] Create new Task_ to indicate that this action triggers an asynchronous operation.
@@ -254,34 +327,85 @@ Therefore we introduce _Effects_ handling asynchronous operations.
   - `[Tasks/API] Load all Tasks`
   - `[Tasks/API] Load all Tasks succeeded`
 
-# Select tasks more efficiently
+# Effects - 🔬 Test what you have done
 
-- Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
-- Create a selector providing an Array of Tasks.
-- Use the selector inside your component
+You can never know if an asynchronous operation succeeds or fails.
+That's why it is important that you prepare your app for both scenarios.
+A test is the perfect instrument to build a robust application.
+
+Writing tests for an Effect comes with a complex setup.
+You need to mock different streams.
+
+But don't worry.
+The library `rxjs-marbles` gets you covered.
+It provides helpers to create streams based on a DSL (see [Documentation][rxjs-marble-testing]).
+This API is a bit complex.
+The following example will demonstrate you how everything works.
+
+[rxjs-marble-testing]:https://github.com/ReactiveX/rxjs/blob/master/doc/marble-testing.md
+
+- Add the following test creating a new task
+- Study the code and clarify any questions
+- **Add a test** for the effect that loads all tasks
 
 ```ts
-// tasks/reducers/index.ts
-import { createFeatureSelector, createSelector } from '@ngrx/store'; 
+import { TestBed } from '@angular/core/testing';
+import { Actions } from '@ngrx/effects';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { Observable, of } from 'rxjs';
+import { ApiTasks } from '../../lib';
+import { Task } from '../../models';
+import {
+  CreateTask,
+  CreateTaskSucceeded,
+  TaskboardActionTypes
+} from '../actions/taskboard.actions';
+import { TaskboardEffects } from './taskboard.effects';
 
+import { marbles } from 'rxjs-marbles/jest';
 
-// ...
+describe('Taskboard Effects', () => {
+  describe(`${TaskboardActionTypes.Create}`, () => {
+    let effects: TaskboardEffects;
+    let actions$: Observable<any>;
+    let apiTasks: ApiTasks;
 
-const visitTaskBoard: State<> = createFeatureSelector('taskboard');
-const all = createSelector(visitTaskboard, slice =>
-  Object.values(slice.entities)
-);
-```
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          TaskboardEffects,
+          provideMockActions(() => actions$),
+          {
+            provide: ApiTasks,
+            useFactory: () => ({ create: () => of() })
+          }
+        ]
+      });
 
-```ts
-// In you component
+      effects = TestBed.get(TaskboardEffects);
+      actions$ = TestBed.get(Actions);
+      apiTasks = TestBed.get(ApiTasks);
+    });
 
-// Before
-this._store.pipe(select(state => state.tasks.entities))
+    describe('When action is raised', () => {
+      it(
+        'should add a task',
+        marbles(m => {
+          const task = { guid: '123' } as Task;
+          const action = new CreateTask(task);
+          const completion = new CreateTaskSucceeded(task);
 
-// After
-import { all } from './reducers/tasks.reducer';
-this._store.pipe(select(all))
+          actions$ = m.hot('-a', { a: action });
+          apiTasks.create = jest.fn(() => m.cold('---t', { t: task }));
+
+          const expected = m.cold('----c', { c: completion });
+
+          m.expect(effects.create).toBeObservable(expected);
+        })
+      );
+    });
+  });
+});
 ```
 
 # `*` Error Handling
@@ -298,8 +422,6 @@ happened.
 - The action could be named
   - `[Tasks/API] Error while loading all Tasks`
 
-# Test what you have done
-
 # `*` Favor & Disfavor a Task
 
 Add further Effects that allow the user to favor or disfavor certain tasks.
@@ -312,6 +434,66 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
   - `[Tasks/API] Disfavor single Task`
   - `[Tasks/API] Disfavor single Task succeeded`
 
+# Select tasks more efficiently
+
+- Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
+- Create a selector providing an Array of Tasks.
+- Use the selector inside your component
+
+```ts
+// tasks/reducers/index.ts
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+
+// ...
+
+const visitTaskBoard: State<> = createFeatureSelector('taskboard');
+const all = createSelector(visitTaskboard, slice =>
+  Object.values(slice.entities)
+);
+```
+
+```ts
+// In you component
+
+// Before
+this._store.pipe(select(state => state.tasks.entities));
+
+// After
+import { all } from './reducers/tasks.reducer';
+this._store.pipe(select(all));
+```
+
+# Secure your store
+
+It is important that your Store is readonly.
+Until now there is no guard that informs us if we accidentally mutate the state
+(_Methods that potentially mutate state are: e.g.
+Array.<sort|forEach|push|pop>, overriding properties directly_).
+
+To ensure immutability we can use an extension for our store, that
+deep freezes every object.
+This leads into errors if you try to write directly to the store.
+
+- Add the meta reducer `ngrx-store-freeze` to to your store.
+
+```ts
+// app/reducers/index.ts
+import { storeFreeze } from 'ngrx-store-freeze';
+
+// ...
+
+export const metaReducers: MetaReducer<State>[] = !environment.production
+  ? [storeFreeze]
+  : [];
+```
+
+> ⏳ A deep freeze decreases runtime performance.
+> That's `storeFreeze` is only activated in _Angular's Development Mode_.
+
+> 🚨 Your store is secure now.
+> If somehow the state gets mutated an error will be thrown in the
+> `console`.
+
 # Edit a Task
 
 - Add a page that allows to edit one task
@@ -323,7 +505,46 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
 
 # Refactor your Reducer
 
+Honestly, we do not deal with many actions.
+Nevertheless, the reducer function in `taskboard.reducer.ts` has a high complexity.
+What if we could tidy this up a bit?
+**Luckily**, we can!
 
+The library **@ngrx/entity** provides useful typing and mutation helpers.
+
+- Integrate @ngrx/entity
+- Use the interface `EntityState<T>` to define your state slice.
+- Use the entity adapter to...
+  - create the initial state for the reducer
+  - create a single tasks using `adapter.addOne`
+  - set the task entities using `adapter.addAll`
+
+```ts
+// taskboard.reducer.ts
+import { EntityState, createEntityAdapter } from '@ngrx/entity';
+
+export interface Slice extends EntityState<Task> {}
+
+export const adapter = createEntityAdapter<Task>({
+  // tell the entity adapter what the primary key is
+  selectId: task => task.guid
+});
+
+const initialState = adapter.getInitialState();
+
+export function reducer(slice = initialState, action: TaskboardActions): Slice {
+  switch (action.type) {
+    case TaskboardActionTypes.CreateSucceeded:
+    /* change code to use adapter.addOne(action.payload, slice) */
+
+    case TaskboardActionTypes.LoadAllSucceeded:
+    /* change code to use adapter.addAll(action.payload, slice) */
+
+    default:
+      return slice;
+  }
+}
+```
 
 # Credits
 
@@ -335,3 +556,7 @@ If you read this and if you can spend a minute of you time I am glad to receive 
 
 Rock On & Code
 Gregor
+
+## Icons
+
+- <div>Icons made by <a href="https://www.flaticon.com/authors/popcorns-arts" title="Icon Pond">Icon Pond</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
