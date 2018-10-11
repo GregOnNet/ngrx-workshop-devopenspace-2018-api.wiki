@@ -287,6 +287,11 @@ this.tasks$ = this._store.pipe(select(state => /* select tasks *//));
 
 Time to take a deep breath and to relax while writing a test. 🏝
 
+- Implement the following unit tests
+- Place the test file next to the taskboard.reducer.
+- The test file should have the name `taskboard.reducer.spec.ts`
+- Execute the test with the commands `npm test` or `npm test -- --watch`
+
 ```ts
 // tasks.reducer.spec.ts
 
