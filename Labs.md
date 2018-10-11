@@ -280,7 +280,7 @@ Than let's bind our entities to the view!
 ```ts
 import { Store, select } from '@ngrx/store';
 /* ... */
-this.tasks$ = this._store.pipe(select(state => /* select tasks *//));
+this.tasks$ = this._store.pipe(select(state => /* select tasks */));
 ```
 
 ## Reducer - 🔬 Test what you have done
