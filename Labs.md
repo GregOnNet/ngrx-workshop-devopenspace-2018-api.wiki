@@ -92,7 +92,7 @@ It is cool to have an own suffix for the concrete state of tasks 😉.
 
 ```ts
 /* taskboard.reducer.ts */
-export interface State {
+export interface TasksSlice {
   entities: { [guid: string]: Task };
 }
 
