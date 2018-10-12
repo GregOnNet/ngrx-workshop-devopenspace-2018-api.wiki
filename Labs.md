@@ -115,7 +115,7 @@ export interface Task {
 ```
 
 Now you need to link your slice to the App state.
-Refer to `/tasks/reducers/index.ts` and add the `TasksSLice` to the State interface.
+Refer to `/taskboard/reducers/index.ts` and add the `TasksSLice` to the State interface.
 Afterwards, add the reducer function to the `ActionsReducerMap<State>`
 
 ```
