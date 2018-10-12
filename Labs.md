@@ -131,7 +131,8 @@ If you practice NgRx you will get quicker and quicker.
 
 To store a task inside the store we need to dispatch an action transporting the needed information and the semantics that we wish to create a new task.
 
-- Create a Dumb Component (e.g. `tasks/quick-add`)that provides a new Task instance.
+- Create a Dumb Component (e.g. `taskboard/quick-add`)that provides a new Task instance.
+  - `ng g c taskboard/quick-add --spec false`
 - Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Create new Task`
 
 ![Smart & Dumb Component Relation](./assets/smart-dumb-component-relation.png)
