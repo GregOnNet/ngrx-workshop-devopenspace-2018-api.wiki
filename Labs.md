@@ -114,14 +114,6 @@ export interface Task {
 }
 ```
 
-Now you need to link your slice to the App state.
-Refer to `/taskboard/reducers/index.ts` and add the `TasksSLice` to the State interface.
-Afterwards, add the reducer function to the `ActionsReducerMap<State>`
-
-```
-// index.ts
-```
-
 > **Think!** Why did we introduce a dictionary for tasks by specifying `[guid: string]: Task`?
 
 # 4. Create a Task
