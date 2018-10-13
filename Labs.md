@@ -2,7 +2,7 @@
  <img width="500" src="./assets/taskboard.png">
 </p>
 
-# Introductions
+# Introduction
 
 At this page, you find all task descriptions for the workshop.
 Stay excited, have fun!
@@ -12,42 +12,45 @@ Stay excited, have fun!
 **Please note** Tasks marked with 🌟 are bonus tasks.
 Feel free to solve them if you find some time.
 
+## Slides
+
+You can download the slides of this course [here](./assets/presentation/ngrx-power-workshop.pdf)
+
 ## Tasks
 
 - [1. Introduce NgRx](#1-introduce-ngrx)
-  * [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
+  - [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
 - [2. Add a NgRx Feature](#2-add-a-ngrx-feature)
 - [3. Model State for Tasks](#3-model-state-for-tasks)
 - [4. Create a Task](#4-create-a-task)
-  * [Dispatch the Action](#dispatch-the-action)
-    + [Hint](#hint)
-  * [Use an Action Creator](#use-an-action-creator)
-  * [Handle Action](#handle-action)
-  * [Connect Reducer with the Store](#connect-reducer-with-the-store)
+  - [Dispatch the Action](#dispatch-the-action)
+    - [Hint](#hint)
+  - [Use an Action Creator](#use-an-action-creator)
+  - [Handle Action](#handle-action)
+  - [Connect Reducer with the Store](#connect-reducer-with-the-store)
 - [5. Display created Tasks](#5-display-created-tasks)
-  * [Reducer - 🔬 Test what you have done](#reducer----test-what-you-have-done)
+  - [Reducer - 🔬 Test what you have done](#reducer----test-what-you-have-done)
 - [🌟 Allow Task to be in progress or to be done](#-allow-task-to-be-in-progress-or-to-be-done)
 - [6. Save Task in Database](#6-save-task-in-database)
-  * [Hint](#hint-1)
+  - [Hint](#hint-1)
 - [7. Load Task from Database](#7-load-task-from-database)
-  * [Hint](#hint-2)
+  - [Hint](#hint-2)
 - [8. Effects - 🔬 Test what you have done](#8-effects----test-what-you-have-done)
 - [🌟 Error Handling](#-error-handling)
-  * [Hint](#hint-3)
+  - [Hint](#hint-3)
 - [🌟 Favor & Disfavor a Task](#-favor---disfavor-a-task)
-  * [Hint](#hint-4)
+  - [Hint](#hint-4)
 - [9. Select tasks more efficiently](#9-select-tasks-more-efficiently)
 - [10. Secure your store](#10-secure-your-store)
 - [11. Display Task Details](#11-display-task-details)
-  * [1st](#1st)
-  * [2nd](#2nd)
-  * [3rd](#3rd)
-  * [4th](#4th)
-  * [5th](#5th)
+  - [1st](#1st)
+  - [2nd](#2nd)
+  - [3rd](#3rd)
+  - [4th](#4th)
+  - [5th](#5th)
 - [12. Refactor your Reducer](#12-refactor-your-reducer)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 # 1. Introduce NgRx
 
@@ -544,7 +547,10 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 ```ts
 // app/reducers/index.ts
 
-import { ActionReducerMap, createFeatureSelector, createSelector
+import {
+  ActionReducerMap,
+  createFeatureSelector,
+  createSelector
 } from '@ngrx/store';
 import { RouterStateUrl } from './router-state-url';
 
@@ -570,6 +576,7 @@ export const activatedRoute = createSelector(
   router => router.state
 );
 ```
+
 ## 3rd
 
 ```ts
@@ -605,7 +612,6 @@ export class AppModule {}
 
 ## 4th
 
-
 ```ts
 // taskboard/reducers/index.ts
 import * as fromRoot from '../../reducers';
@@ -628,7 +634,9 @@ export const currentTask = createSelector(
 
 /* ... */
 
-@Component({ /* ... */ })
+@Component({
+  /* ... */
+})
 export class TaskDetailsComponent {
   task$: Observable<Task>;
 
