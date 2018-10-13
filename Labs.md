@@ -9,12 +9,12 @@ Stay excited, have fun!
 
 ## Optional Tasks
 
-**Please note** Tasks marked with 🌟 are bonus tasks.
+**Please note** Tasks marke d with 🌟 are bonus tasks.
 Feel free to solve them if you find some time.
 
 ## Slides
 
-You can download the slides of this course [here](./assets/presentation/ngrx-power-workshop.pdf)
+You can download the slides of this course [here](./assets/presentation/ngrx-power-workshop.pdf) 👨‍🏫.
 
 ## Tasks
 
