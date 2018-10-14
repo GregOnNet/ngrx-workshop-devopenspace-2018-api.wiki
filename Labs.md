@@ -3,6 +3,7 @@
 - Add interface for Task
 - Add component quick add
 - Add service for task
+- Add instruction how to test the error case
 
 <p align="center">
  <img width="500" src="./assets/taskboard.png">
@@ -84,15 +85,27 @@ Since we deal with tasks in this project we need to add an own module.
 Create a _NgModule_ named **TaskBoardModule** and add a feature to it.
 
 ```bash
-ng generate module taskboard
 ng g feature taskboard/taskboard --module taskboard/taskboard.module --group --spec false
 ```
 
-**🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
+The following files should be created inside `taskboard/`.
+
+```bash
+taskboard/
+|- actions/
+   |- taskboard.actions.ts
+|- effects/
+   |- taskboard.effects.ts
+|- reducers/
+   |- taskboard.reducer.ts
+|- ...
+```
 
 By creating a new feature you already enhance the application state.
 
 ![state-hierarchy](./assets/task-board-state-1.png)
+
+**🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
 
 # 3. Model State for Tasks
 
