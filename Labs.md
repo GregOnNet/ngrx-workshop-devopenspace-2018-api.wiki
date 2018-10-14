@@ -1,3 +1,9 @@
+# ToDos
+
+- Add interface for Task
+- Add component quick add
+- Add service for task
+
 <p align="center">
  <img width="500" src="./assets/taskboard.png">
 </p>
@@ -14,7 +20,7 @@ Feel free to solve them if you find some time.
 
 ## Slides
 
-You can download the slides of this course [here](./assets/presentation/ngrx-power-workshop.pdf) 👨‍🏫.
+You can download the slides of this course [here](./assets/presentation/ngrx-power-workshop.pdf) 👨‍🏫 .
 
 ## Tasks
 
@@ -84,13 +90,17 @@ ng g feature taskboard/taskboard --module taskboard/taskboard.module --group --s
 
 **🎉 Congratulations** you are all set to start with the real implementation of your taskboard.
 
+By creating a new feature you already enhance the application state.
+
+![state-hierarchy](./assets/task-board-state-1.png)
+
 # 3. Model State for Tasks
 
 The Store is the place where we need to manage our tasks.
 We need to specify this part of the store using an _Interface_.
 
 We call it `TasksSlice` because this is just a part of the whole store.
-You will see that we will deal with a lot of _\*State_ interfaces.
+You will see that we will deal with a lot of _State_ interfaces.
 It is cool to have an own suffix for the concrete state of tasks 😉.
 
 ```ts
@@ -245,6 +255,14 @@ export const reducers: ActionReducerMap<TaskboardState> = {
   tasks: fromTasks.reducer
 };
 ```
+
+Notice that you now have added two additional interfaces.
+It looks complicated but we really need them to be able to have a strongly
+typed access to the store data.
+
+Please find the current structure of your store in the image below.
+
+![state-hierarchy](./assets/task-board-state-2.png)
 
 ```ts
 // taskboard/taskboard.module.ts
@@ -475,7 +493,7 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
 - Use the selector inside your component
 
 ```ts
-// tasks/reducers/index.ts
+// taskboard/reducers/index.ts
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 // ...
